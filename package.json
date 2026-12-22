@@ -1,0 +1,135 @@
+{
+  "name": "abapkit-vscode",
+  "displayName": "ABAPKIT AI",
+  "description": "Clean Core SAP ABAP, CDS, RAP & ADT AI assistant (BYOK + local ABAPKIT MCP) with permissions, steering, self-healing, ATC checks, and debugging.",
+  "version": "1.0.2",
+  "publisher": "abapkit",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "icon": "icons/abapkit-logo.png",
+  "activationEvents": [
+    "onView:abapkit.chatView",
+    "onCommand:abapkit.openChat"
+  ],
+  "main": "./dist/src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "abapkit-sidebar",
+          "title": "ABAPKIT AI",
+          "icon": "icons/abapkit-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "abapkit-sidebar": [
+        {
+          "type": "webview",
+          "id": "abapkit.chatView",
+          "name": "ABAPKIT AI Chat"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "abapkit.openChat", "title": "ABAPKIT AI: Open Chat" },
+      { "command": "abapkit.explainCode", "title": "ABAPKIT AI: Explain Selection" },
+      { "command": "abapkit.fixCode", "title": "ABAPKIT AI: Fix Selection" },
+      { "command": "abapkit.reviewCode", "title": "ABAPKIT AI: Review Selection" },
+      { "command": "abapkit.whereUsed", "title": "ABAPKIT AI: Trace Z*/Y* References" }
+    ],
+    "keybindings": [
+      { "command": "abapkit.openChat", "key": "ctrl+alt+k", "mac": "cmd+alt+k" },
+      { "command": "abapkit.explainCode", "key": "ctrl+alt+x", "mac": "cmd+alt+x", "when": "editorTextFocus" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "abapkit.explainCode", "group": "abapkit@1", "when": "editorHasSelection" },
+        { "command": "abapkit.fixCode", "group": "abapkit@2", "when": "editorHasSelection" },
+        { "command": "abapkit.reviewCode", "group": "abapkit@3", "when": "editorHasSelection" },
+        { "command": "abapkit.whereUsed", "group": "abapkit@4", "when": "editorHasSelection" }
+      ]
+    },
+    "configuration": {
+      "title": "ABAPKIT AI",
+      "properties": {
+        "abapkit.mcpServerPath": {
+          "type": "string",
+          "default": "C:\\Development\\abapkit-mcp\\dist\\src\\index.js",
+          "description": "Path to ABAPKIT MCP server entry point (dist/src/index.js)."
+        },
+        "abapkit.nodePath": {
+          "type": "string",
+          "default": "node",
+          "description": "Node.js executable path."
+        },
+        "abapkit.leanTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use lean mode (52 core + 3 meta tools) to reduce prompt tokens."
+        },
+        "abapkit.sapUrl": {
+          "type": "string",
+          "default": "",
+          "description": "SAP ADT base URL (e.g. https://host:44300)."
+        },
+        "abapkit.sapClient": {
+          "type": "string",
+          "default": "100",
+          "description": "SAP client number."
+        },
+        "abapkit.sapSysnr": {
+          "type": "string",
+          "default": "00",
+          "description": "SAP 2-digit system number."
+        },
+        "abapkit.sapUser": {
+          "type": "string",
+          "default": "",
+          "description": "SAP username (password is stored securely in VS Code SecretStorage)."
+        },
+        "abapkit.tlsVerify": {
+          "type": "boolean",
+          "default": true,
+          "description": "Verify SAP TLS certificates (disable only for self-signed dev servers)."
+        },
+        "abapkit.atcDefaultVariant": {
+          "type": "string",
+          "default": "DEFAULT",
+          "description": "Default ATC check variant."
+        },
+        "abapkit.atcAutoCheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically run ATC check after creating/modifying SAP objects."
+        },
+        "abapkit.cleanCoreEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce Clean Core & released CDS guidelines."
+        },
+        "abapkit.maxToolSteps": {
+          "type": "number",
+          "default": 0,
+          "description": "Max tool steps per turn (0 = unlimited)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/unit.test.js",
+    "watch": "tsc -watch -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}

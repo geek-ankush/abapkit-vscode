@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ABAPKIT Logo">
+  <defs>
+    <linearGradient id="akGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="akBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1E27"/>
+      <stop offset="100%" stop-color="#111318"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded obsidian base -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#akBg)" stroke="#2E3545" stroke-width="4"/>
+
+  <!-- Outer hexagonal frame -->
+  <polygon points="128,36 206,81 206,175 128,220 50,175 50,81"
+           fill="none" stroke="url(#akGrad)" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Inner stylized code brackets < > -->
+  <path d="M104 98 L74 128 L104 158" fill="none" stroke="#E5E9F0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 98 L182 128 L152 158" fill="none" stroke="#E5E9F0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Central diamond node (AI spark) -->
+  <polygon points="128,96 150,128 128,160 106,128" fill="url(#akGrad)"/>
+  <circle cx="128" cy="128" r="7" fill="#14161A"/>
+</svg>
